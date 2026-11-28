@@ -86,7 +86,7 @@
     var hero = $('#hero');
     if (y < hero.offsetHeight && !reduce) hero.style.setProperty('--py', (y * 0.22).toFixed(1) + 'px');
     // the section under the sticky header and rail: the last heading that has reached the line just below the rail
-    var line = $('#rail').getBoundingClientRect().bottom + 24, cur = null;
+    var line = $('#rail').getBoundingClientRect().bottom + 56, cur = null;
     $$('.cat').forEach(function (c) { if ($('.cat__head', c).getBoundingClientRect().top <= line) cur = c.id; });
     var inMenu = $('#menu').getBoundingClientRect().top < 120 && $('#visit').getBoundingClientRect().top > line;
     $$('#railTrack a').forEach(function (a) {

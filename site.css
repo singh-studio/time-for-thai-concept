@@ -21,7 +21,7 @@
 
 /* header */
 .top { position: sticky; top: var(--banner-h, 0px); z-index: 30; height: var(--hdr); margin-bottom: calc(var(--hdr) * -1); padding: var(--safe-t) var(--gutter) 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: background-color .35s var(--ease), box-shadow .35s var(--ease); }
-.top.solid { background: rgba(26, 18, 16, .985); box-shadow: 0 1px 0 var(--cream-08); }
+.top.solid { background: #1A1210; box-shadow: 0 1px 0 var(--cream-08); }
 .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; text-decoration: none; letter-spacing: -.005em; line-height: 1; margin-right: auto; }
 .bag-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 16px 0 12px; border: 1px solid transparent; border-radius: 999px; background: var(--turmeric); color: #1d1405; font-weight: 700; }
 .bag-chip[hidden] { display: none; }
@@ -70,7 +70,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(20px); }
 .fav .badge { position: absolute; top: 12px; left: 12px; z-index: 2; }
 
 /* menu rail */
-.rail { position: sticky; top: calc(var(--banner-h, 0px) + var(--hdr)); z-index: 20; margin-top: 28px; background: rgba(26, 18, 16, .985); box-shadow: 0 1px 0 var(--cream-08); }
+.rail { position: sticky; top: calc(var(--banner-h, 0px) + var(--hdr)); z-index: 20; margin-top: 28px; background: #1A1210; box-shadow: 0 1px 0 var(--cream-08); }
 .rail__track { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 10px var(--gutter); scrollbar-width: none; max-width: 1180px; margin-inline: auto; }
 .rail__track::-webkit-scrollbar { display: none; }
 .rail a { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .9375rem; color: var(--cream-70); box-shadow: 0 0 0 1px var(--cream-14); transition: background-color .3s var(--ease), color .3s var(--ease); }
@@ -146,8 +146,8 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(20px); }
 .sheet--full .sheet__close { top: calc(12px + var(--safe-t)); }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid transparent; background: rgba(26, 18, 16, .82); color: var(--cream); display: grid; place-items: center; padding: 0; box-shadow: 0 0 0 1px var(--cream-14); }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.sheet__scroll { overflow-y: auto; flex: 1; overscroll-behavior: contain; }
-.sheet__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tamarind-700); }
+.sheet__scroll { overflow-y: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
+.sheet__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--tamarind-700); }
 .sheet__body { padding: 22px var(--gutter) 28px; display: grid; gap: 14px; }
 .sheet__body--head { padding-top: 68px; }
 .sheet__body.trackbody { padding-top: calc(68px + var(--safe-t)); max-width: 640px; margin-inline: auto; width: 100%; }
