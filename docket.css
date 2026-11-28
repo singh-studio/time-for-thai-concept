@@ -1,0 +1,52 @@
+/* The order docket: a thermal-paper receipt. Used on the customer tracker and on the kitchen screen.
+   Type: IBM Plex Mono for the receipt, IBM Plex Sans Thai Looped for Thai script. */
+.docket { --paper: #f2ebdb; --ink: #2b2119; --ink-soft: #6b5d4d; width: 100%; }
+.docket * { margin: 0; }
+.dk-paper {
+  position: relative; background-color: var(--paper); color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .17 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5; font-weight: 400;
+  padding: 22px 20px 30px;
+  /* torn bottom edge */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  padding-bottom: 38px;
+}
+.docket hr { border: 0; border-top: 1.5px dashed rgba(43, 33, 25, .45); margin: 12px 0; }
+.dk-brand { text-align: center; font-weight: 600; letter-spacing: .12em; font-size: 15px; }
+.dk-addr { text-align: center; color: var(--ink-soft); font-size: 12px; }
+.dk-no { font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: .02em; }
+.dk-meta { color: var(--ink); }
+.dk-lines { list-style: none; padding: 0; display: grid; gap: 10px; }
+.dk-lines li { display: grid; grid-template-columns: 2.2ch 1fr auto; gap: 8px; }
+.dk-lines .q { font-weight: 600; }
+.dk-lines .n { display: grid; gap: 1px; min-width: 0; }
+.dk-lines .th { font-family: 'IBM Plex Sans Thai Looped', sans-serif; font-size: 12px; color: var(--ink-soft); }
+.dk-lines .op { font-size: 12px; color: var(--ink-soft); }
+.dk-lines .op.note { color: var(--ink); }
+.dk-lines .pr { font-variant-numeric: tabular-nums; text-align: right; }
+.dk-total { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+.dk-gst { color: var(--ink-soft); font-size: 12px; }
+.dk-paid { margin-top: 6px; font-weight: 600; letter-spacing: .2em; text-align: center; font-size: 16px; }
+
+/* rubber stamp: turmeric ink with a patchy texture, slightly crooked */
+.dk-stamp {
+  width: max-content; margin: 14px auto 2px; padding: 6px 16px 7px; transform: rotate(-6deg);
+  display: grid; justify-items: center; line-height: 1.25; color: #d9960f; opacity: .92;
+  border: 2px solid currentColor; border-radius: 6px; font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: lowercase;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dk-stamp .th { font-family: 'IBM Plex Sans Thai Looped', sans-serif; font-size: 20px; letter-spacing: .02em; font-weight: 600; text-transform: none; }
+
+/* tracker: the slot and the feed */
+.printer { display: grid; justify-items: center; margin-bottom: 8px; }
+.printer .slot { width: min(100%, 372px); height: 10px; border-radius: 6px; background: #0c0807; box-shadow: inset 0 -2px 0 rgba(246, 238, 223, .1); position: relative; z-index: 2; }
+.docket-wrap { width: min(100%, 340px); overflow: hidden; margin-top: -4px; }
+.docket-wrap.printing .docket { animation: dk-feed 1.4s steps(7, end) both; }
+.docket-wrap.printing .dk-stamp { animation: dk-stamp .32s var(--ease) 1.55s both; }
+@keyframes dk-feed { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes dk-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.16); } to { opacity: .92; transform: rotate(-6deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .docket-wrap.printing .docket, .docket-wrap.printing .dk-stamp { animation: none; }
+}

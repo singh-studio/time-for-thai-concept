@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time for Thai · Pitch view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--tamarind-900); }
+  .head { text-align: center; padding: 26px 24px 10px; }
+  .head h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.15; letter-spacing: -.01em; }
+  .head p { margin-top: 8px; color: var(--cream-70); font-size: 1rem; }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 64px); padding: 12px 24px 16px; flex-wrap: wrap; }
+  figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+  figcaption { font-size: .875rem; color: var(--cream-70); height: 22px; }
+  figcaption b { color: var(--cream); font-weight: 600; }
+  .slot { position: relative; }
+  .scaler { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  .phone { width: 414px; height: 868px; padding: 12px; border-radius: 54px; background: #0b0706; box-shadow: 0 0 0 2px #3a2c25, 0 24px 60px rgba(0, 0, 0, .5); }
+  .phone iframe { width: 390px; height: 844px; border: 0; outline: 0; border-radius: 42px; background: var(--tamarind-900); display: block; }
+  .tablet { width: 1204px; height: 844px; padding: 12px; border-radius: 34px; background: #0b0706; box-shadow: 0 0 0 2px #3a2c25, 0 24px 60px rgba(0, 0, 0, .5); }
+  .tablet iframe { width: 1180px; height: 820px; border: 0; outline: 0; border-radius: 24px; background: var(--tamarind-900); display: block; }
+  html, body { height: 100%; }
+  body { overflow-x: hidden; }
+</style>
+</head>
+<body>
+<header class="head">
+  <h1>Your own ordering, from phone to kitchen</h1>
+  <p>Order on the phone, hear the chime on the kitchen screen, accept it, and watch the phone update. It all works here.</p>
+</header>
+<main class="stage" id="stage">
+  <figure>
+    <div class="slot" id="slotP"><div class="scaler" id="scP"><div class="phone"><iframe id="fP" src="index.html" title="Customer website on a phone"></iframe></div></div></div>
+    <figcaption><b>Customer</b> &middot; the website on their phone</figcaption>
+  </figure>
+  <figure>
+    <div class="slot" id="slotT"><div class="scaler" id="scT"><div class="tablet"><iframe id="fT" src="kitchen.html" title="Kitchen tablet screen"></iframe></div></div></div>
+    <figcaption><b>Kitchen</b> &middot; the tablet by the pass</figcaption>
+  </figure>
+</main>
+<script>
+(function () {
+  var P = { w: 414, h: 868 }, Tb = { w: 1204, h: 844 };
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var head = document.querySelector('.head').offsetHeight;
+    // header + caption row (22) + gap (10) + stage padding (28)
+    var availH = Math.max(320, h - head - 22 - 10 - 28);
+    var stacked = w < 1000;
+    var sP = Math.min(1, availH / P.h);
+    if (stacked) sP = Math.min(sP, (w - 48) / P.w);
+    var availW = stacked ? w - 48 : w - 48 - P.w * sP - 64;
+    var sT = Math.min(1, availH / Tb.h, availW / Tb.w);
+    [['P', P, sP], ['T', Tb, sT]].forEach(function (x) {
+      var slot = document.getElementById('slot' + x[0]), sc = document.getElementById('sc' + x[0]);
+      slot.style.width = Math.floor(x[1].w * x[2]) + 'px'; slot.style.height = Math.floor(x[1].h * x[2]) + 'px';
+      sc.style.transform = 'scale(' + x[2] + ')';
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector('.head'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>

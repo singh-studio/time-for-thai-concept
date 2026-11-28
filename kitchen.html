@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen · Time for Thai</title>
+<meta name="theme-color" content="#1A1210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="docket.css">
+<link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+<div class="start" id="start">
+  <div class="start__card">
+    <p class="logo">Time for Thai</p>
+    <h1 class="display-s">Kitchen screen</h1>
+    <p class="sub">Tap to start service. New orders will arrive here with a chime.</p>
+    <button class="btn btn--big" id="startBtn" type="button">Start service</button>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="bar__brand"><span class="logo">Time for Thai</span><span class="chip-live"><span class="dot"></span><span id="liveTxt">Taking orders</span></span></div>
+  <dl class="stats">
+    <div><dt>Orders tonight</dt><dd id="stOrders">0</dd></div>
+    <div><dt>Takings</dt><dd id="stTake">$0.00</dd></div>
+    <div class="keep"><dt>Commission kept <small>compared with 30% on delivery apps</small></dt><dd id="stKeep">$0.00</dd></div>
+  </dl>
+  <div class="bar__act">
+    <button class="btn btn--ghost btn--small" id="testBtn" type="button">Add test order</button>
+    <button class="btn btn--ghost btn--small" id="pauseBtn" type="button" aria-haspopup="dialog">Pause orders</button>
+    <button class="btn btn--ghost btn--small" id="soldBtn" type="button" aria-haspopup="dialog">Sold out</button>
+  </div>
+</header>
+
+<div class="pausebar" id="pauseBar" role="status" hidden><span id="pauseTxt"></span><button class="btn btn--small" id="resumeBtn" type="button">Resume orders</button></div>
+
+<main class="board" aria-label="Orders">
+  <section class="col col--new" aria-labelledby="hNew"><h2 id="hNew">New <span class="ct" id="ctNew">0</span></h2><ul class="cards" id="colNew" role="list"></ul><p class="none" id="noNew">No new orders.</p></section>
+  <section class="col col--cook" aria-labelledby="hCook"><h2 id="hCook">Cooking <span class="ct" id="ctCook">0</span></h2><ul class="cards" id="colCook" role="list"></ul><p class="none" id="noCook">No orders cooking.</p></section>
+  <section class="col col--ready" aria-labelledby="hReady"><h2 id="hReady">Ready <span class="ct" id="ctReady">0</span></h2><ul class="cards" id="colReady" role="list"></ul><p class="none" id="noReady">No orders ready.</p></section>
+</main>
+<footer class="kfoot"><span id="collectedTxt"></span><button class="link-btn" id="resetBtn" type="button">Reset demo</button></footer>
+
+<dialog class="modal" id="pauseDlg" aria-labelledby="pdT">
+  <h2 class="h3" id="pdT">Pause online orders</h2>
+  <p class="meta">Customers will see a banner saying you are flat out. Orders already in stay as they are.</p>
+  <div class="modal__btns">
+    <button class="btn" data-pause="15" type="button">15 minutes</button>
+    <button class="btn" data-pause="30" type="button">30 minutes</button>
+    <button class="btn" data-pause="-1" type="button">Until I resume</button>
+    <button class="btn btn--ghost" data-close type="button">Cancel</button>
+  </div>
+</dialog>
+
+<dialog class="modal modal--wide" id="soldDlg" aria-labelledby="sdT">
+  <div class="modal__head"><h2 class="h3" id="sdT">Sold out tonight</h2><button class="btn btn--small" data-close type="button">Done</button></div>
+  <p class="meta">Switch a dish off and it shows as sold out on the website straight away.</p>
+  <div class="sold" id="soldList"></div>
+</dialog>
+
+<script src="shared.js"></script>
+<script src="kitchen.js"></script>
+</body>
+</html>

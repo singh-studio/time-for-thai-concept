@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time for Thai · Kilbirnie</title>
+<meta name="description" content="Thai cooking from Bay Road, Kilbirnie. Order for pickup.">
+<meta name="theme-color" content="#1A1210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="docket.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<div class="paused-banner" id="pausedBanner" role="status" hidden></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="Time for Thai, back to the top">Time for Thai</a>
+  <button class="bag-chip" id="bagChip" type="button" aria-label="Open your bag" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg>
+    <span class="count" id="bagChipCount">0</span>
+  </button>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+  <div class="hero__media" aria-hidden="true">
+    <img class="hero__img" id="heroImg" src="assets/img/hero.jpg" alt="" fetchpriority="high" decoding="async">
+    <svg class="steam" viewBox="0 0 200 260" focusable="false">
+      <defs><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <g filter="url(#blur)" fill="none" stroke="#F6EEDF" stroke-linecap="round" stroke-width="9">
+        <path class="w w1" d="M60 250 C30 210 90 180 60 140 C40 110 80 90 62 50"/>
+        <path class="w w2" d="M100 255 C70 215 130 185 100 140 C80 105 120 80 102 30"/>
+        <path class="w w3" d="M142 250 C112 212 172 182 142 140 C122 108 160 92 144 56"/>
+      </g>
+    </svg>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__body">
+    <p class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Checking hours</span></p>
+    <h1 class="display" id="heroTitle">Time for<br>Thai</h1>
+    <p class="lede">Thai cooking from Bay Road, Kilbirnie. Order ahead and pick it up when it is ready.</p>
+    <div class="hero__cta">
+      <a class="btn btn--block" href="#menu" id="orderBtn">Order for pickup</a>
+      <p class="ready-est"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Ready in about 20 minutes</p>
+    </div>
+  </div>
+</section>
+
+<section class="favs" aria-labelledby="favsTitle">
+  <div class="wrap">
+    <h2 class="h2" id="favsTitle">Kilbirnie favourites</h2>
+  </div>
+  <ul class="fav-track" id="favTrack" role="list"></ul>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <h2 class="h2" id="menuTitle">The menu</h2>
+    <p class="sub">Cooked to order, pickup only.</p>
+  </div>
+  <nav class="rail" id="rail" aria-label="Menu categories"><div class="rail__track" id="railTrack"></div></nav>
+  <div class="wrap menu__body" id="menuBody"></div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap visit__grid">
+    <div class="visit__story">
+      <h2 class="h2" id="visitTitle">Find us on Bay Road</h2>
+      <p>Time for Thai is a small takeaway kitchen at 57 Bay Road in Kilbirnie. Most orders go home in a box, and there are a few seats if you want to eat in. The menu runs from a mild yellow curry to a hot kra-prow, and everything is cooked when you order it.</p>
+      <p>Order from your phone, pay on the page and walk in when the tracker says it is ready.</p>
+      <figure class="visit__photo"><img src="assets/img/spread.jpg" alt="A bowl of green curry with a piece of roti on the side" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="visit__facts">
+      <div class="card hours">
+        <h3 class="h3">Opening hours</h3>
+        <dl id="hoursList">
+          <div><dt>Monday</dt><dd>Closed</dd></div>
+          <div><dt>Tuesday to Sunday</dt><dd>4:30pm to 9:00pm</dd></div>
+        </dl>
+        <p class="meta">Pickup only. The kitchen stops taking orders at closing time.</p>
+      </div>
+      <div class="card mapcard">
+        <svg class="map" viewBox="0 0 400 240" role="img" aria-label="Illustrated map showing 57 Bay Road, Kilbirnie">
+          <rect width="400" height="240" fill="#2a1e19"/>
+          <path d="M0 190 C80 170 120 215 210 200 S340 160 400 175 V240 H0z" fill="#1d2a2c"/>
+          <g stroke="#43332a" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M-10 120 L410 80"/><path d="M110 -10 L150 250"/><path d="M290 -10 L250 250"/>
+          </g>
+          <g stroke="#31241e" stroke-width="8" stroke-linecap="round" fill="none">
+            <path d="M-10 40 L410 20"/><path d="M-10 165 L410 140"/><path d="M200 -10 L205 250"/><path d="M360 -10 L340 250"/><path d="M40 -10 L55 250"/>
+          </g>
+          <text x="26" y="104" fill="#a8998a" font-size="11" font-family="IBM Plex Sans Thai Looped, sans-serif" letter-spacing="1.5" transform="rotate(-5 26 104)">BAY ROAD</text>
+          <g transform="translate(205 92)">
+            <path d="M0 -26 C-12 -26 -18 -17 -18 -9 C-18 4 0 22 0 22 C0 22 18 4 18 -9 C18 -17 12 -26 0 -26z" fill="#E8A317"/>
+            <circle cy="-10" r="6" fill="#1A1210"/>
+          </g>
+        </svg>
+        <div class="mapcard__body">
+          <p class="addr"><strong>57 Bay Road</strong><br>Kilbirnie, Wellington</p>
+          <p class="meta">Phone: 04 000 0000 (placeholder)</p>
+          <a class="btn btn--ghost btn--small" id="dirBtn" href="https://www.google.com/maps/search/?api=1&amp;query=57+Bay+Road+Kilbirnie+Wellington" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap quotes" aria-label="What locals say">
+    <blockquote><p>&ldquo;Panang is the one I order every time. Rich, a bit sweet, and a good size.&rdquo;</p></blockquote>
+    <blockquote><p>&ldquo;The larb has real heat and the wings are stuffed, which I did not expect from a takeaway.&rdquo;</p></blockquote>
+    <blockquote><p>&ldquo;Quick, friendly, and the massaman is a regular for us.&rdquo;</p></blockquote>
+    <p class="meta quotes__note">Placeholder quotes, paraphrased from public reviews.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot__name">Time for Thai</p>
+  <p>57 Bay Road, Kilbirnie, Wellington</p>
+  <p class="meta">Concept by Singh Studio</p>
+</footer>
+
+<!-- Bottom bar: bag, or the tracker for a live order -->
+<div class="dock" id="dock" hidden>
+  <button class="btn btn--block dock__btn" id="dockBtn" type="button"></button>
+</div>
+
+<!-- Dish sheet -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <form method="dialog" class="sheet__close"><button class="icon-btn" aria-label="Close" value="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet__scroll" tabindex="-1" autofocus id="sheetScroll">
+    <img class="sheet__img" id="sheetImg" src="" alt="" decoding="async">
+    <div class="sheet__body">
+      <h2 class="h3 dish-title" id="sheetTitle"></h2>
+      <p class="thai" id="sheetThai"></p>
+      <p class="sheet__desc" id="sheetDesc"></p>
+      <div id="opts"></div>
+      <label class="field opt"><span>Anything we should know?</span>
+        <textarea class="input" id="noteInput" maxlength="140" placeholder="For example, no coriander"></textarea></label>
+    </div>
+  </div>
+  <div class="sheet__foot">
+    <div class="stepper" role="group" aria-label="Quantity">
+      <button type="button" class="step" id="qMinus" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <output id="qVal" aria-live="polite">1</output>
+      <button type="button" class="step" id="qPlus" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button class="btn" id="addBtn" type="button"></button>
+  </div>
+</dialog>
+
+<!-- Bag -->
+<dialog class="sheet" id="bag" aria-labelledby="bagTitle">
+  <form method="dialog" class="sheet__close"><button class="icon-btn" aria-label="Close bag" value="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet__scroll" tabindex="-1" autofocus>
+    <div class="sheet__body sheet__body--head">
+      <h2 class="h3" id="bagTitle">Your bag</h2>
+      <ul class="lines" id="lines" role="list"></ul>
+      <div class="empty" id="bagEmpty" hidden>Nothing in your bag yet.</div>
+      <div id="bagForm">
+        <fieldset class="opt">
+          <legend>Pickup time</legend>
+          <div class="chips" id="slotChips"></div>
+        </fieldset>
+        <div class="two">
+          <label class="field"><span>Your name</span><input class="input" id="custName" autocomplete="name" placeholder="First name is fine" required></label>
+          <label class="field"><span>Mobile</span><input class="input" id="custPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="021 123 4567" required></label>
+        </div>
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <div class="totals">
+          <div><span>Total</span><strong id="bagTotal">$0.00</strong></div>
+          <p class="meta" id="gstNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sheet__foot sheet__foot--single"><button class="btn btn--block" id="checkoutBtn" type="button">Checkout</button></div>
+</dialog>
+
+<!-- Checkout -->
+<dialog class="sheet" id="checkout" aria-labelledby="coTitle">
+  <form method="dialog" class="sheet__close"><button class="icon-btn" aria-label="Back to bag" value="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet__scroll" tabindex="-1" autofocus>
+    <div class="sheet__body sheet__body--head">
+      <p class="demo-banner" role="note">Demo, no payment taken</p>
+      <h2 class="h3" id="coTitle">Pay for your order</h2>
+      <p class="co-sum" id="coSum"></p>
+      <button class="btn btn--block btn--dark paybtn" id="appleBtn" type="button"><span class="glyph" aria-hidden="true">&#xF8FF;</span> Pay</button>
+      <p class="or"><span>or pay by card</span></p>
+      <form class="card-form" id="cardForm" autocomplete="off" novalidate>
+        <label class="field"><span>Card number</span><input class="input" id="cardNum" inputmode="numeric" value="4242 4242 4242 4242" aria-describedby="testNote"></label>
+        <div class="two">
+          <label class="field"><span>Expiry</span><input class="input" value="12 / 30" inputmode="numeric"></label>
+          <label class="field"><span>CVC</span><input class="input" value="123" inputmode="numeric"></label>
+        </div>
+        <p class="meta" id="testNote">This is a test card. Nothing is charged. Payments secured by Stripe.</p>
+        <button class="btn btn--block" id="payBtn" type="submit"></button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<!-- Tracker -->
+<dialog class="sheet sheet--full" id="tracker" aria-labelledby="trTitle">
+  <form method="dialog" class="sheet__close"><button class="icon-btn" aria-label="Close tracker" value="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet__scroll" tabindex="-1" autofocus>
+    <div class="sheet__body trackbody">
+      <div class="printer"><div class="slot" aria-hidden="true"></div><div class="docket-wrap" id="docketWrap"></div></div>
+      <h2 class="display-s" id="trTitle" aria-live="polite" role="status"></h2>
+      <p class="tr-sub" id="trSub"></p>
+      <ol class="steps" id="steps"></ol>
+      <button class="btn btn--ghost btn--block" id="smsBtn" type="button" aria-pressed="false">Text me when it&rsquo;s ready</button>
+      <p class="meta" id="smsNote" hidden></p>
+      <div class="card mapcard mapcard--tr" id="trMap"></div>
+      <button class="btn btn--ghost btn--block" id="newOrderBtn" type="button" hidden>Back to the menu</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sms" id="sms" hidden></div>
+
+<script src="shared.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
